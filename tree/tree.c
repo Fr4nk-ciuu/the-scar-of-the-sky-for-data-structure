@@ -1,8 +1,16 @@
 #include "tree.h"
 
 /* 04 昆仑镜 · 镜纹解封。可在这里添加 static 辅助函数。 */
+static bool mirror(TreeNode *a, TreeNode *b) {
+    if (a == NULL && b == NULL) return true;       /* 两边都缺枝，对称 */
+    if (a == NULL || b == NULL) return false;      /* 只有一侧缺枝 */
+    if (a->value != b->value) return false;        /* 符文值不同 */
+    return mirror(a->left, b->right) && mirror(a->right, b->left);
+}
+
 bool is_symmetric(TreeNode *root) {
-    return false;  /* TODO 判断结构与符文值是否同时对称 */
+    if (root == NULL) return true;                 /* 空树对称 */
+    return mirror(root->left, root->right);
 }
 
 /* 17 神农鼎 · 照方炼药。内部数据结构与算法由你设计。 */

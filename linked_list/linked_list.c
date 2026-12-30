@@ -46,7 +46,23 @@ int bag_add(BagNode *head, int itemId, int quantity) {
 
 /* 03 行囊用药。消耗指定数量，用完时删除并释放结点。 */
 int bag_consume(BagNode *head, int itemId, int quantity) {
-    return -2;
+    if (head == NULL || itemId < 0 || quantity <= 0) return 0;
+    BagNode *prev = head;
+    BagNode *cur = head->next;
+    while (cur != NULL) {
+        if (cur->itemId == itemId) {
+            if (cur->quantity < quantity) return 0;  /* 数量不足，原链不变 */
+            cur->quantity -= quantity;
+            if (cur->quantity == 0) {                /* 恰好用完，摘下并释放 */
+                prev->next = cur->next;
+                free(cur);
+            }
+            return 1;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    return 0;  /* 未找到 */
 }
 
 /* 10 保存游戏进度。复制人物状态和整条行囊链表，失败时保留原存档。 */
